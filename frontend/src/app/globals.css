@@ -1,8 +1,19 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #080d14;
+  --foreground: #e8f3fb;
+
+  /* CopilotKit — all variables overridden for dark blue theme */
+  --copilot-kit-primary-color:              #5ba3d9;
+  --copilot-kit-contrast-color:             #080d14;
+  --copilot-kit-background-color:           #080d14;
+  --copilot-kit-input-background-color:     #0d1a27;
+  --copilot-kit-secondary-color:            #0d1a27;
+  --copilot-kit-secondary-contrast-color:   #e8f3fb;
+  --copilot-kit-separator-color:            rgba(91,163,217,0.12);
+  --copilot-kit-muted-color:                #2e3d4f;
+  --copilot-kit-scrollbar-color:            rgba(91,163,217,0.12);
 }
 
 @theme inline {
@@ -12,20 +23,114 @@
   --font-mono: var(--font-geist-mono);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
-}
-
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: #080d14;
+  color: #e8f3fb;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  overflow: hidden;
 }
 
-/* Copied CSS from user query */
+/* ── CopilotKit full dark override ───────────────────────────────────────── */
+
+/* Force CSS variables at body level so they beat CopilotKit's :root */
+body {
+  --copilot-kit-separator-color: rgba(91,163,217,0.15) !important;
+  --copilot-kit-background-color: #080d14 !important;
+  --copilot-kit-input-background-color: #0d1a27 !important;
+  --copilot-kit-secondary-color: #0d1a27 !important;
+  --copilot-kit-secondary-contrast-color: #e8f3fb !important;
+}
+
+/* Window/chat shell — hardcoded white in source, must override directly */
+.copilotKitWindow,
+.copilotKitChat,
+.copilotKitInputContainer {
+  background-color: #080d14 !important;
+  background:       #080d14 !important;
+  border-color: rgba(91,163,217,0.1) !important;
+  box-shadow: none !important;
+}
+
+/* Scroll area */
+.copilotKitMessages {
+  flex: 1 !important;
+  overflow-y: auto !important;
+  min-height: 0 !important;
+  background: #080d14 !important;
+}
+
+/* Height / layout */
+.copilotKitChat {
+  height: 100% !important;
+  display: flex !important;
+  flex-direction: column !important;
+  overflow: hidden !important;
+}
+
+/* Header */
+.copilotKitHeader {
+  background: #080d14 !important;
+  border-bottom: 1px solid rgba(91,163,217,0.08) !important;
+}
+.copilotKitHeader, .copilotKitHeader * { color: #e8f3fb !important; }
+
+/* Message bubbles */
+.copilotKitAssistantMessage {
+  background: #0d1a27 !important;
+  color: #c8dff0 !important;
+  border: 1px solid rgba(91,163,217,0.1) !important;
+  border-radius: 12px !important;
+}
+.copilotKitUserMessage {
+  background: #112236 !important;
+  color: #e8f3fb !important;
+  border-radius: 12px !important;
+}
+
+/* Input box — the rounded container */
+.copilotKitInput {
+  background-color: #0d1a27 !important;
+  border: 1px solid rgba(91,163,217,0.25) !important;
+  box-shadow: none !important;
+  outline: none !important;
+}
+
+/* Kill the white scrollbar inside input */
+.copilotKitInput textarea::-webkit-scrollbar-thumb {
+  background-color: rgba(91,163,217,0.2) !important;
+  border: none !important;
+}
+
+/* The container wrapping the input — also white by default */
+.copilotKitInputContainer {
+  background: #080d14 !important;
+  border: none !important;
+  padding: 8px 8px 4px !important;
+}
+
+/* Textarea inside — transparent so container colour shows */
+.copilotKitInput > textarea {
+  background: transparent !important;
+  color: #e8f3fb !important;
+  border: none !important;
+  outline: none !important;
+  box-shadow: none !important;
+}
+.copilotKitInput > textarea::placeholder { color: #2e3d4f !important; }
+
+/* Send button */
+.copilotKitInputControlButton:not([disabled]) {
+  color: #5ba3d9 !important;
+}
+
+/* Scrollbar */
+.copilotKitMessages::-webkit-scrollbar { width: 4px; }
+.copilotKitMessages::-webkit-scrollbar-track { background: transparent; }
+.copilotKitMessages::-webkit-scrollbar-thumb {
+  background: rgba(91,163,217,0.15);
+  border-radius: 4px;
+}
+
 .copilotKitWindow {
   box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
 }

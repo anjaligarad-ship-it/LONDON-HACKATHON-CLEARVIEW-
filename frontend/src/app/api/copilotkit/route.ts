@@ -3,10 +3,19 @@ import {
     OpenAIAdapter,
     copilotRuntimeNextJSAppRouterEndpoint,
 } from "@copilotkit/runtime";
-
+import OpenAI from "openai";
 import { NextRequest } from "next/server";
 
-const serviceAdapter = new OpenAIAdapter();
+const groq = new OpenAI({
+    apiKey: process.env.GROQ_API_KEY,
+    baseURL: "https://api.groq.com/openai/v1",
+});
+
+const serviceAdapter = new OpenAIAdapter({
+    openai: groq,
+    model: "llama-3.3-70b-versatile",
+});
+
 const runtime = new CopilotRuntime({
     remoteEndpoints: [
         {
